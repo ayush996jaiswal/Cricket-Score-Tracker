@@ -1,828 +1,120 @@
-/* CSS=========================================================
-   CRICKET SCORE TRACKER — FULL SCREEN UI
-   ========================================================= */
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #07111f;
-    color: #ffffff;
-}
-
-
-/* =========================================================
-   SCREEN SYSTEM
-   ========================================================= */
-
-.screen {
-    width: 100%;
-    min-height: 100vh;
-    padding: 18px;
-    position: relative;
-}
-
-.hidden {
-    display: none !important;
-}
-
-
-/* =========================================================
-   GENERAL CONTAINER
-   ========================================================= */
-
-.screen > * {
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-
-/* =========================================================
-   HEADINGS
-   ========================================================= */
-
-h1 {
-    text-align: center;
-    font-size: clamp(28px, 4vw, 48px);
-    margin-bottom: 12px;
-}
-
-h2 {
-    text-align: center;
-    font-size: clamp(20px, 3vw, 32px);
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #b9c5d6;
-    margin-bottom: 16px;
-}
-
-
-/* =========================================================
-   CARDS
-   ========================================================= */
-
-.card {
-    width: min(100%, 900px);
-    margin: 12px auto;
-    padding: 20px;
-    border-radius: 18px;
-    background: #101d30;
-    border: 1px solid #263a55;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
-}
-
-
-/* =========================================================
-   INPUTS
-   ========================================================= */
-
-input,
-select {
-    width: 100%;
-    min-height: 46px;
-    padding: 10px 13px;
-    margin: 6px 0;
-    border-radius: 10px;
-    border: 1px solid #3b506d;
-    background: #0b1627;
-    color: #ffffff;
-    font-size: 16px;
-    outline: none;
-}
-
-input:focus,
-select:focus {
-    border-color: #4da3ff;
-}
-
-
-/* =========================================================
-   BUTTONS
-   ========================================================= */
-
-button,
-.main-btn {
-    min-height: 44px;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 18px;
-    margin: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 700;
-    background: #1677ff;
-    color: #ffffff;
-    transition:
-        transform 0.15s ease,
-        opacity 0.15s ease;
-}
-
-button:hover,
-.main-btn:hover {
-    transform: translateY(-1px);
-    opacity: 0.92;
-}
-
-button:active,
-.main-btn:active {
-    transform: scale(0.97);
-}
-
-button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-
-/* =========================================================
-   HOME / CREATE / DECISION
-   ========================================================= */
-
-#homeScreen,
-#createScreen,
-#decisionScreen,
-#aboutScreen {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-#homeScreen .card,
-#createScreen .card,
-#decisionScreen .card,
-#aboutScreen .card {
-    width: min(94vw, 650px);
-}
-
-
-/* =========================================================
-   TOSS SCREEN
-   ========================================================= */
-
-#tossScreen {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#tossScreen .card {
-    text-align: center;
-    width: min(94vw, 600px);
-}
-
-
-/* =========================================================
-   SCORE SCREEN
-   ========================================================= */
-
-#scoreScreen {
-    padding: 10px 14px;
-    min-height: 100vh;
-    overflow: hidden;
-}
-
-
-/* =========================================================
-   SCORE HEADER
-   ========================================================= */
-
-#scoreScreen h1 {
-    font-size: clamp(22px, 3vw, 34px);
-    margin-bottom: 5px;
-}
-
-#scoreScreen h2 {
-    font-size: clamp(18px, 2.5vw, 28px);
-    margin-bottom: 5px;
-}
-
-
-/* =========================================================
-   SCORE TOP AREA
-   ========================================================= */
-
-.score-header,
-.score-top,
-.score-board,
-.score-summary {
-    width: 100%;
-    max-width: 1250px;
-    margin: 0 auto 8px;
-}
-
-
-/* =========================================================
-   BIG SCORE
-   ========================================================= */
-
-#score,
-#runs {
-    font-size: clamp(48px, 8vw, 90px);
-    font-weight: 900;
-    line-height: 1;
-    text-align: center;
-}
-
-#scoreText {
-    font-size: clamp(38px, 7vw, 75px);
-    font-weight: 900;
-    text-align: center;
-}
-
-
-/* =========================================================
-   SCORE INFORMATION
-   ========================================================= */
-
-.score-info {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 5px auto;
-}
-
-.score-info > div {
-    background: #101d30;
-    border: 1px solid #263a55;
-    border-radius: 10px;
-    padding: 7px 13px;
-    min-width: 95px;
-    text-align: center;
-}
-
-
-/* =========================================================
-   RUN RATE / TARGET
-   ========================================================= */
-
-#runRate,
-#overs,
-#wickets {
-    font-weight: 800;
-}
-
-#targetText {
-    text-align: center;
-    font-weight: 700;
-    color: #ffd54a;
-    min-height: 22px;
-}
-
-
-/* =========================================================
-   COMMENTARY
-   ========================================================= */
-
-#event,
-#eventText,
-#commentary {
-    width: 100%;
-    max-width: 1250px;
-    min-height: 45px;
-    margin: 7px auto;
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: #0e1b2d;
-    border-left: 4px solid #ffd54a;
-    color: #e9f1ff;
-    font-size: clamp(14px, 1.5vw, 18px);
-    text-align: center;
-}
-
-
-/* =========================================================
-   SCORING BUTTONS
-   ========================================================= */
-
-.score-buttons,
-.run-buttons,
-.scoring-buttons {
-    width: 100%;
-    max-width: 1250px;
-    margin: 6px auto;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 7px;
-}
-
-.score-buttons button,
-.run-buttons button,
-.scoring-buttons button {
-    min-height: 48px;
-    margin: 0;
-    font-size: 17px;
-}
-
-
-/* =========================================================
-   EXTRA BALL BUTTONS
-   ========================================================= */
-
-.extra-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 6px auto;
-}
-
-.extra-buttons button {
-    min-width: 105px;
-    margin: 0;
-}
-
-
-/* =========================================================
-   PLAYER AREA
-   ========================================================= */
-
-.player-area,
-.players-area,
-.player-panel {
-    width: 100%;
-    max-width: 1250px;
-    margin: 7px auto;
-
-    display: grid;
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 8px;
-}
-
-.player-area > *,
-.players-area > *,
-.player-panel > * {
-    min-width: 0;
-}
-
-
-/* =========================================================
-   PLAYER CARDS
-   ========================================================= */
-
-.player-card {
-    background: #101d30;
-    border: 1px solid #263a55;
-    border-radius: 10px;
-    padding: 8px;
-    text-align: center;
-}
-
-.player-card h3 {
-    font-size: 15px;
-    margin-bottom: 4px;
-}
-
-.player-card p {
-    color: #bdc9d9;
-    font-size: 13px;
-}
-
-
-/* =========================================================
-   SELECTORS
-   ========================================================= */
-
-#striker,
-#nonStriker,
-#bowler {
-    min-height: 40px;
-    margin: 2px 0;
-}
-
-
-/* =========================================================
-   SCORECARD
-   ========================================================= */
-
-.scorecard,
-#scorecard {
-    width: 100%;
-    max-width: 1250px;
-    margin: 7px auto;
-    background: #0e1b2d;
-    border-radius: 12px;
-    border: 1px solid #263a55;
-    overflow: hidden;
-}
-
-.scorecard table,
-#scorecard table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.scorecard th,
-.scorecard td,
-#scorecard th,
-#scorecard td {
-    padding: 7px 8px;
-    text-align: center;
-    border-bottom: 1px solid #263a55;
-    font-size: 13px;
-}
-
-.scorecard th,
-#scorecard th {
-    background: #16263c;
-}
-
-
-/* =========================================================
-   BATTING TABLE
-   ========================================================= */
-
-#battingTable {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-#battingTable td {
-    padding: 6px;
-    border-bottom: 1px solid #263a55;
-}
-
-
-/* =========================================================
-   BALL HISTORY
-   ========================================================= */
-
-#ballHistory {
-    width: 100%;
-    max-width: 1250px;
-    margin: 6px auto;
-    min-height: 38px;
-    text-align: center;
-    white-space: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 3px;
-}
-
-
-/* =========================================================
-   RESULT SCREEN
-   ========================================================= */
-
-#resultScreen {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-#winner {
-    font-size: clamp(30px, 6vw, 60px);
-    text-align: center;
-    font-weight: 900;
-}
-
-#resultDetails {
-    text-align: center;
-    font-size: 18px;
-    line-height: 1.5;
-}
-
-
-/* =========================================================
-   SCORE POPUP
-   ========================================================= */
-
-.score-popup {
-    position: fixed;
-    left: 50%;
-    top: 42%;
-    transform: translate(-50%, -50%);
-    z-index: 9999;
-
-    font-size: 50px;
-    font-weight: 900;
-
-    color: #ffffff;
-
-    pointer-events: none;
-
-    animation: scorePopup 0.7s ease forwards;
-}
-
-@keyframes scorePopup {
-
-    0% {
-        opacity: 0;
-        transform:
-            translate(-50%, -20%)
-            scale(0.6);
-    }
-
-    25% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform:
-            translate(-50%, -100%)
-            scale(1.15);
-    }
-}
-
-
-/* =========================================================
-   BUTTON ANIMATION
-   ========================================================= */
-
-.score-button-active {
-    transform: scale(0.92) !important;
-}
-
-
-/* =========================================================
-   DESKTOP FULL SCREEN
-   ========================================================= */
-
-@media (min-width: 900px) {
-
-    #scoreScreen {
-        display: grid;
-
-        grid-template-columns:
-            minmax(0, 1.6fr)
-            minmax(280px, 0.7fr);
-
-        grid-template-rows:
-            auto
-            auto
-            auto
-            1fr
-            auto;
-
-        column-gap: 12px;
-        row-gap: 6px;
-
-        align-items: start;
-    }
-
-
-    #scoreScreen > h1,
-    #scoreScreen > h2,
-    #scoreScreen > .subtitle {
-
-        grid-column: 1 / -1;
-
-    }
-
-
-    #scoreScreen .score-buttons,
-    #scoreScreen .run-buttons,
-    #scoreScreen .scoring-buttons,
-    #scoreScreen .extra-buttons,
-    #scoreScreen #event,
-    #scoreScreen #eventText,
-    #scoreScreen #commentary {
-
-        grid-column: 1;
-
-    }
-
-
-    #scoreScreen .scorecard,
-    #scoreScreen #scorecard,
-    #scoreScreen .player-area,
-    #scoreScreen .players-area,
-    #scoreScreen .player-panel {
-
-        grid-column: 2;
-
-        grid-row: 2 / span 3;
-
-    }
-
-
-    #scoreScreen .score-buttons,
-    #scoreScreen .run-buttons,
-    #scoreScreen .scoring-buttons {
-
-        align-self: center;
-
-    }
-
-}
-
-
-/* =========================================================
-   TABLET
-   ========================================================= */
-
-@media (max-width: 899px) {
-
-    #scoreScreen {
-        overflow-y: auto;
-    }
-
-    .player-area,
-    .players-area,
-    .player-panel {
-        grid-template-columns:
-            repeat(3, 1fr);
-    }
-
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 600px) {
-
-    .screen {
-        padding: 8px;
-    }
-
-
-    #scoreScreen {
-        padding: 7px;
-    }
-
-
-    .card {
-        padding: 13px;
-        border-radius: 13px;
-    }
-
-
-    .score-buttons,
-    .run-buttons,
-    .scoring-buttons {
-        grid-template-columns:
-            repeat(3, 1fr);
-
-        gap: 5px;
-    }
-
-
-    .score-buttons button,
-    .run-buttons button,
-    .scoring-buttons button {
-        min-height: 44px;
-        font-size: 15px;
-    }
-
-
-    .player-area,
-    .players-area,
-    .player-panel {
-        grid-template-columns:
-            1fr;
-    }
-
-
-    .score-info {
-        display: grid;
-
-        grid-template-columns:
-            repeat(3, 1fr);
-
-        gap: 5px;
-    }
-
-
-    .score-info > div {
-        min-width: 0;
-        padding: 6px 3px;
-        font-size: 12px;
-    }
-
-
-    #event,
-    #eventText,
-    #commentary {
-        font-size: 13px;
-        padding: 8px;
-        min-height: 40px;
-    }
-
-
-    .scorecard th,
-    .scorecard td,
-    #scorecard th,
-    #scorecard td {
-        padding: 5px 3px;
-        font-size: 11px;
-    }
-
-}
-
-
-/* =========================================================
-   VERY SMALL MOBILE
-   ========================================================= */
-
-@media (max-width: 380px) {
-
-    .score-buttons,
-    .run-buttons,
-    .scoring-buttons {
-        grid-template-columns:
-            repeat(3, 1fr);
-
-        gap: 4px;
-    }
-
-
-    .score-buttons button,
-    .run-buttons button,
-    .scoring-buttons button {
-        min-height: 40px;
-        padding: 6px 3px;
-        font-size: 13px;
-    }
-
-
-    #score,
-    #runs,
-    #scoreText {
-        font-size: 44px;
-    }
-
-}
-#ball-history {
-  display: flex;
-  flex-direction: row-reverse; /* Newest ball stays on the right, older balls stack to the left */
-  justify-content: flex-end;
-  align-items: center;
-  gap: 6px; /* Replaces margin-right on individual balls */
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  padding: 8px;
-  direction: rtl; /* Optional: keeps the scrollbar natural if needed */
-}
-
-/* Reset the ball-item margin since we are using gap */
-.ball-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  font-weight: bold;
-  animation: slideInBall 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  flex-shrink: 0;
-}
-@keyframes slideInBall {
-  0% {
-    opacity: 0;
-    transform: scale(0.5) translateY(-10px);
-  }
-  70% {
-    transform: scale(1.1) translateY(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.ball-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin-right: 6px;
-  border-radius: 50%;
-  font-weight: bold;
-  animation: slideInBall 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-/* Optional: Different colors for special events */
-.ball-wicket {
-  background-color: #ef4444;
-  color: white;
-}
-
-.ball-boundary {
-  background-color: #3b82f6;
-  color: white;
-}
-
-.ball-normal {
-  background-color: #e5e7eb;
-  color: #1f2937;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#07111f;color:#fff}
+.screen{width:100%;max-width:900px;margin:0 auto;min-height:100vh;padding:14px}
+.hidden{display:none!important}
+#homeScreen,#createScreen,#tossScreen,#decisionScreen,#aboutScreen,#resultScreen{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.logo{font-size:64px;text-align:center}
+h1{text-align:center;font-size:clamp(26px,4vw,44px);margin-bottom:10px}
+h2{text-align:center;font-size:clamp(18px,3vw,28px);margin-bottom:8px}
+.subtitle,.muted{text-align:center;color:#b9c5d6;margin:6px 0;font-size:14px}
+.center{text-align:center}
+.card{width:100%;max-width:650px;margin:10px auto;padding:18px;border-radius:16px;background:#101d30;border:1px solid #263a55;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#scoreScreen .card{max-width:900px}
+label{display:block;color:#b9c5d6;margin-top:8px;font-size:14px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;margin:5px 0;border-radius:10px;border:1px solid #3b506d;background:#0b1627;color:#fff;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#4da3ff}
+button{min-height:44px;border:none;border-radius:10px;padding:10px 16px;margin:5px;cursor:pointer;font-size:16px;font-weight:700;background:#1677ff;color:#fff;transition:transform .15s,opacity .15s}
+button:hover{opacity:.9;transform:translateY(-1px)}
+button:active{transform:scale(.96)}
+.main-btn,.secondary-btn,.back-btn{width:calc(100% - 10px)}
+.secondary-btn{background:#2a3f5e}
+.back-btn{background:#3a4658}
+.extra{background:#d98e04}
+.out-btn{background:#e03131}
+.score-card{text-align:center}
+.innings{color:#ffd54a;font-weight:700}
+.score{font-size:clamp(48px,10vw,88px);font-weight:900;line-height:1.1}
+#targetText{color:#ffd54a;font-weight:700;min-height:20px;margin-top:6px}
+.badge{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:20px;background:#e03131;font-weight:800}
+.event{max-width:900px;margin:8px auto;padding:12px 14px;border-radius:10px;background:#0e1b2d;border-left:4px solid #ffd54a;text-align:center;min-height:46px}
+.score-buttons{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.score-buttons button{margin:0;font-size:18px}
+.extra-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px}
+.table-container{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 6px;text-align:center;border-bottom:1px solid #263a55;font-size:14px}
+th{background:#16263c}
+th:first-child,td:first-child{text-align:left}
+td small{display:block;color:#8fa3bd;font-size:11px}
+#ballHistory{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:36px}
+.ball-item{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 7px;border-radius:17px;font-weight:700;font-size:13px;animation:pop .3s ease}
+.ball-normal{background:#e5e7eb;color:#1f2937}
+.ball-boundary{background:#3b82f6}
+.ball-wicket{background:#ef4444}
+.ball-extra{background:#f59e0b;color:#1f2937}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+#winner{font-size:clamp(28px,6vw,56px);font-weight:900}
+#resultDetails{font-size:18px;line-height:1.6;margin:10px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:999;padding:14px}
+#mBtns{display:flex;flex-wrap:wrap;justify-content:center}
+.score-popup{position:fixed;left:50%;top:42%;z-index:9999;font-size:52px;font-weight:900;pointer-events:none;animation:up .9s ease forwards}
+@keyframes up{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-100%) scale(1.15)}}
+@media(max-width:600px){.screen{padding:8px}.card{padding:12px}.score-buttons{grid-template-columns:repeat(3,1fr)}th,td{padding:5px 3px;font-size:12px}}
+
+h3{text-align:center;margin:14px 0 6px}
+summary{cursor:pointer;margin:8px 0;color:#4da3ff;font-weight:700}
+textarea{font-family:inherit}
+.toolbar{position:fixed;top:4px;right:4px;z-index:50;display:flex}
+.toolbar button{min-height:36px;padding:2px 10px;margin:2px;background:#2a3f5e}
+.hist-item{border-bottom:1px solid #263a55;padding:10px 0;text-align:center}
+.confetti{position:fixed;top:-14px;width:8px;height:12px;z-index:9999;animation:fall 2.2s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+body.light{background:#eef3f9;color:#111}
+body.light html,body.light{background:#eef3f9}
+body.light .card{background:#fff;border-color:#cfd8e3;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+body.light input,body.light select,body.light textarea{background:#fff;color:#111;border-color:#aab8c9}
+body.light th{background:#e4ebf5}
+body.light td,body.light th{border-color:#d5deea}
+body.light .event{background:#fff;color:#111}
+body.light .subtitle,body.light .muted,body.light label{color:#556}
+body.light .secondary-btn,body.light .toolbar button{background:#5b7396}
+@media print{.toolbar,button,.modal,details{display:none!important}body,body.light{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #999;background:#fff}}
+
+input[type=checkbox]{width:auto;min-height:0;margin-right:8px}
+label.chk{display:flex;align-items:center;color:#b9c5d6}
+
+#commLog{max-height:200px;overflow-y:auto;font-size:14px}
+#commLog div{padding:6px 4px;border-bottom:1px solid #263a55}
+.board{position:fixed;inset:0;background:#000;color:#fff;z-index:2000;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.board .big{font-size:24vw;font-weight:900;line-height:1}
+.board h2{font-size:7vw}
+.board p{font-size:3.6vw;color:#ffd54a;margin:6px}
+
+/* ===== v6 UI / animation upgrade ===== */
+body{background:radial-gradient(1200px 600px at 50% -10%,#143a66 0,#07111f 60%) fixed}
+.screen{animation:screenIn .45s ease}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(160deg,rgba(24,40,66,.94),rgba(12,22,38,.94));transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.logo{animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-10px) rotate(-8deg)}}
+.score-card{position:sticky;top:0;z-index:20;border-color:#ffd54a66}
+.score{filter:drop-shadow(0 0 14px #ffd54a66)}
+#runs,#wickets{display:inline-block}
+#runs.pop{animation:scorePop .5s}
+@keyframes scorePop{40%{transform:scale(1.35);color:#ffd54a}}
+.main-btn{background:linear-gradient(#2a8bff,#1260d6);box-shadow:0 4px 0 #0b3f93}
+button:active{transform:translateY(3px) scale(.97)}
+.score-buttons button{background:linear-gradient(#2a8bff,#1260d6);box-shadow:0 4px 0 #0b3f93;font-size:20px}
+.score-buttons button:nth-child(1){background:linear-gradient(#5b6b82,#3f4c5f);box-shadow:0 4px 0 #2a3342}
+.score-buttons button:nth-child(6){background:linear-gradient(#ffd54a,#f59e0b);color:#111;box-shadow:0 4px 0 #a86a00}
+.extra{box-shadow:0 3px 0 #8a5a00}.out-btn{box-shadow:0 3px 0 #8f1d1d}
+.pitchline{position:relative;height:34px;margin:10px auto;max-width:420px;border-radius:8px;background:linear-gradient(90deg,#b88a4a,#d9b77e,#b88a4a);overflow:hidden}
+.pitchline::after{content:"🏏";position:absolute;right:8px;top:3px;font-size:22px}
+#ballDot{position:absolute;left:4%;top:6px;font-size:18px}
+#ballDot.fly{animation:fly .55s ease-in}
+@keyframes fly{0%{left:4%;transform:scale(.6)}100%{left:84%;transform:scale(1.2) rotate(540deg)}}
+.event::before{content:"🎙️ "}
+.evIn{animation:evIn .5s}
+@keyframes evIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.badge{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12);box-shadow:0 0 18px #e03131}}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.score-popup{font-size:clamp(48px,14vw,110px);text-shadow:0 0 25px currentColor,0 4px 0 #0007;white-space:nowrap}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1500}
+.fx-four{animation:fxF .7s}.fx-six{animation:fxS .9s}.fx-wkt{animation:fxW .8s}
+@keyframes fxF{30%{box-shadow:inset 0 0 130px #3b82f6}}
+@keyframes fxS{30%{box-shadow:inset 0 0 160px #ffd54a}}
+@keyframes fxW{30%{box-shadow:inset 0 0 160px #ef4444}}
+#winner{animation:bounce 1.6s ease-in-out infinite}

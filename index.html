@@ -1,439 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Cricket Score Tracker</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Score Tracker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07111f">
 </head>
-
 <body>
-
-<div class="container">
-
-    <!-- HOME -->
-    <div id="homeScreen" class="screen">
-        <div class="logo">🏏</div>
-
-        <h1>Cricket Score Tracker</h1>
-
-        <p class="subtitle">
-            Simple • Fast • Professional
-        </p>
-
-        <div class="card">
-            <button class="main-btn" onclick="showCreateMatch()">
-                🏏 Create New Match
-            </button>
-
-            <button class="secondary-btn" onclick="showAbout()">
-                ℹ️ About App
-            </button>
-        </div>
-    </div>
-
-
-    <!-- CREATE MATCH -->
-    <div id="createScreen" class="screen hidden">
-
-        <h1>🏏 Create Match</h1>
-
-        <div class="card">
-
-            <label>Team A</label>
-
-            <select id="teamA">
-                <option value="">Select Team A</option>
-                <option value="India">🇮🇳 India</option>
-                <option value="Australia">🇦🇺 Australia</option>
-                <option value="England">🏴 England</option>
-                <option value="New Zealand">🇳🇿 New Zealand</option>
-                <option value="South Africa">🇿🇦 South Africa</option>
-                <option value="Pakistan">🇵🇰 Pakistan</option>
-                <option value="Sri Lanka">🇱🇰 Sri Lanka</option>
-                <option value="Bangladesh">🇧🇩 Bangladesh</option>
-                <option value="West Indies">🌴 West Indies</option>
-            </select>
-
-
-            <label>Team B</label>
-
-            <select id="teamB">
-                <option value="">Select Team B</option>
-                <option value="India">🇮🇳 India</option>
-                <option value="Australia">🇦🇺 Australia</option>
-                <option value="England">🏴 England</option>
-                <option value="New Zealand">🇳🇿 New Zealand</option>
-                <option value="South Africa">🇿🇦 South Africa</option>
-                <option value="Pakistan">🇵🇰 Pakistan</option>
-                <option value="Sri Lanka">🇱🇰 Sri Lanka</option>
-                <option value="Bangladesh">🇧🇩 Bangladesh</option>
-                <option value="West Indies">🌴 West Indies</option>
-            </select>
-
-
-            <label>Number of Overs</label>
-
-            <input
-                id="totalOvers"
-                type="number"
-                min="1"
-                max="50"
-                value="5"
-                placeholder="Number of Overs"
-            >
-
-
-            <button class="main-btn" onclick="startToss()">
-                Continue →
-            </button>
-
-            <button class="back-btn" onclick="goHome()">
-                ← Back
-            </button>
-
-        </div>
-    </div>
-
-
-    <!-- TOSS -->
-    <div id="tossScreen" class="screen hidden">
-
-        <h1>🪙 Toss</h1>
-
-        <div class="card">
-
-            <h2 id="tossTeams"></h2>
-
-            <p class="subtitle">
-                Choose who won the toss
-            </p>
-
-            <button
-                id="teamAButton"
-                class="main-btn"
-                onclick="tossWon('A')">
-            </button>
-
-            <button
-                id="teamBButton"
-                class="main-btn"
-                onclick="tossWon('B')">
-            </button>
-
-        </div>
-    </div>
-
-
-    <!-- TOSS DECISION -->
-    <div id="decisionScreen" class="screen hidden">
-
-        <h1>🏆 Toss Result</h1>
-
-        <div class="card">
-
-            <h2 id="tossWinnerText"></h2>
-
-            <p>
-                What do they want to do?
-            </p>
-
-            <button
-                class="main-btn"
-                onclick="chooseBatting()">
-                🏏 Bat First
-            </button>
-
-            <button
-                class="secondary-btn"
-                onclick="chooseBowling()">
-                🎯 Bowl First
-            </button>
-
-        </div>
-    </div>
-
-
-    <!-- LIVE SCORE -->
-    <div id="scoreScreen" class="screen hidden">
-
-        <h1>🏏 Live Score</h1>
-
-
-        <!-- SCOREBOARD -->
-        <div class="card score-card">
-
-            <p class="innings" id="inningsText">
-                1st Innings
-            </p>
-
-            <h2 id="battingTeam">
-                India
-            </h2>
-
-            <div class="score">
-
-                <span id="runs">0</span>/
-
-                <span id="wickets">0</span>
-
-            </div>
-
-            <p>
-                Overs:
-                <b id="overs">0.0</b>
-            </p>
-
-            <p>
-                Run Rate:
-                <b id="runRate">0.00</b>
-            </p>
-
-            <p id="targetText"></p>
-
-        </div>
-
-
-        <!-- PITCH -->
-        <div class="pitch-card">
-
-            <div class="stadium-lights"></div>
-
-            <div class="pitch">
-
-                <div class="wicket wicket-left">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-
-                <div class="pitch-strip"></div>
-
-                <div class="batter batter-left">
-                    🧍
-                </div>
-
-                <div class="batter batter-right">
-                    🧍
-                </div>
-
-                <div class="wicket wicket-right">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- EVENT -->
-        <div id="event" class="event">
-            Match Started
-        </div>
-
-
-        <!-- PLAYERS -->
-        <div class="card">
-
-            <h2>👤 Players</h2>
-
-            <label>Striker</label>
-
-            <select id="striker"></select>
-
-
-            <label>Non-Striker</label>
-
-            <select id="nonStriker"></select>
-
-
-            <label>Bowler</label>
-
-            <select id="bowler"></select>
-
-        </div>
-
-
-        <!-- SCORE BUTTONS -->
-        <div class="card">
-
-            <h2>Score This Ball</h2>
-
-            <div class="buttons">
-
-                <button onclick="addRuns(0)">
-                    0
-                </button>
-
-                <button onclick="addRuns(1)">
-                    1
-                </button>
-
-                <button onclick="addRuns(2)">
-                    2
-                </button>
-
-                <button onclick="addRuns(3)">
-                    3
-                </button>
-
-                <button onclick="addRuns(4)">
-                    4
-                </button>
-
-                <button onclick="addRuns(6)">
-                    6
-                </button>
-
-                <button
-                    class="extra"
-                    onclick="addWide()">
-                    Wide +1
-                </button>
-
-                <button
-                    class="extra"
-                    onclick="addNoBall()">
-                    No Ball +1
-                </button>
-
-                <button
-                    class="wicket"
-                    onclick="addWicket()">
-                    Wicket
-                </button>
-
-            </div>
-
-
-            <div class="actions">
-
-                <button onclick="undo()">
-                    ↩ Undo
-                </button>
-
-                <button onclick="resetMatch()">
-                    🔄 Reset
-                </button>
-
-            </div>
-
-        </div>
-
-
-        <!-- SCORECARD -->
-        <div class="card">
-
-            <h2>🏏 Batting Scorecard</h2>
-
-            <div class="table-container">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Batsman</th>
-                            <th>R</th>
-                            <th>B</th>
-                            <th>4s</th>
-                            <th>6s</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody id="battingTable"></tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-
-        <!-- BALL HISTORY -->
-        <div class="card">
-
-            <h2>📋 Ball History</h2>
-
-            <div id="ballHistory">
-                No balls yet
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- RESULT -->
-    <div id="resultScreen" class="screen hidden">
-
-        <h1>🏆 Match Result</h1>
-
-        <div class="card result-card">
-
-            <h2 id="winner"></h2>
-
-            <p id="resultDetails"></p>
-
-            <button
-                class="main-btn"
-                onclick="newMatch()">
-                🏏 New Match
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- ABOUT -->
-    <div id="aboutScreen" class="screen hidden">
-
-        <h1>ℹ️ About</h1>
-
-        <div class="card">
-
-            <p>
-                Cricket Score Tracker is a B.Tech mini project
-                for recording cricket match scores.
-            </p>
-
-            <br>
-
-            <p>
-                🏏 Automatic Players<br>
-                ⚡ Ball Animation<br>
-                📊 Live Scorecard<br>
-                🔊 Voice Commentary<br>
-                🏆 Match Result
-            </p>
-
-            <br>
-
-            <button
-                class="back-btn"
-                onclick="goHome()">
-                ← Back to Home
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- SCORE POPUP -->
-    <div id="scorePopup"></div>
-
+<div class="toolbar"><button id="tgSound" onclick="toggle('sound')">🔊</button><button id="tgVoice" onclick="toggle('voice')">🗣️</button><button onclick="toggle('theme')">🌓</button><button id="tgLang" onclick="toggle('lang')">EN</button><button id="tgStyle" onclick="toggle('style')" title="Commentary style">🔥</button></div>
+
+<!-- HOME -->
+<div id="homeScreen" class="screen">
+  <div class="logo">🏏</div>
+  <h1>Cricket Score Tracker</h1>
+  <p class="subtitle">Simple • Fast • Professional</p>
+  <div class="card">
+    <button id="resumeBtn" class="main-btn hidden" onclick="resumeMatch()">▶ Resume Last Match</button>
+    <button class="main-btn" onclick="showCreateMatch()">🏏 Create New Match</button>
+    <button class="secondary-btn" onclick="showTable()">🏆 Points Table</button>
+    <button class="secondary-btn" onclick="showHistory()">📜 Match History</button>
+    <button class="secondary-btn" onclick="showAbout()">ℹ️ About App</button>
+  </div>
 </div>
 
+<!-- CREATE MATCH -->
+<div id="createScreen" class="screen hidden">
+  <h1>🏏 Create Match</h1>
+  <div class="card">
+    <label>Team A</label><select id="teamA"></select>
+    <label>Team B</label><select id="teamB"></select>
+    <details><summary>✏️ Custom teams / players (optional)</summary>
+      <label>Custom Team A name</label><input id="customNameA" placeholder="e.g. Gully Boys">
+      <textarea id="customPlayersA" rows="5" placeholder="One player per line (up to 11)"></textarea>
+      <label>Custom Team B name</label><input id="customNameB" placeholder="e.g. Street Kings">
+      <textarea id="customPlayersB" rows="5" placeholder="One player per line (up to 11)"></textarea>
+    </details>
+    <label>Number of Overs</label>
+    <input id="totalOvers" type="number" min="1" max="50" value="5">
+    <button class="main-btn" onclick="startToss()">Continue →</button>
+    <button class="back-btn" onclick="goHome()">← Back</button>
+  </div>
+</div>
+
+<!-- TOSS -->
+<div id="tossScreen" class="screen hidden">
+  <h1>🪙 Toss</h1>
+  <div class="card center">
+    <h2 id="tossTeams"></h2>
+    <p class="subtitle">Choose who won the toss</p>
+    <button id="teamAButton" class="main-btn" onclick="tossWon('A')"></button>
+    <button id="teamBButton" class="main-btn" onclick="tossWon('B')"></button>
+  </div>
+</div>
+
+<!-- TOSS DECISION -->
+<div id="decisionScreen" class="screen hidden">
+  <h1>🏆 Toss Result</h1>
+  <div class="card center">
+    <h2 id="tossWinnerText"></h2>
+    <p>What do they want to do?</p>
+    <button class="main-btn" onclick="chooseBatting()">🏏 Bat First</button>
+    <button class="secondary-btn" onclick="chooseBowling()">🎯 Bowl First</button>
+  </div>
+</div>
+
+<!-- LIVE SCORE -->
+<div id="scoreScreen" class="screen hidden">
+  <h1>🏏 Live Score</h1>
+
+  <div class="card score-card">
+    <p class="innings" id="inningsText">1st Innings</p>
+    <h2 id="battingTeam"></h2>
+    <div class="score"><span id="runs">0</span>/<span id="wickets">0</span></div>
+    <div class="pitchline"><span id="ballDot">🔴</span></div>
+    <p>Overs: <b id="overs">0.0</b> &nbsp;•&nbsp; Run Rate: <b id="runRate">0.00</b></p>
+    <p id="targetText"></p>
+    <p id="partnership" class="muted"></p>
+    <span id="freeHit" class="badge hidden">🔥 FREE HIT</span>
+  </div>
+
+  <div id="event" class="event">Match Started</div>
+
+  <div class="card">
+    <h2>👤 Players</h2>
+    <label>Striker 🏏</label><select id="striker"></select>
+    <label>Non-Striker</label><select id="nonStriker"></select>
+    <label>Bowler 🎯</label><select id="bowler"></select>
+  </div>
+
+  <div class="card">
+    <h2>Score This Ball</h2>
+    <div class="score-buttons">
+      <button onclick="addRuns(0)">0</button>
+      <button onclick="addRuns(1)">1</button>
+      <button onclick="addRuns(2)">2</button>
+      <button onclick="addRuns(3)">3</button>
+      <button onclick="addRuns(4)">4</button>
+      <button onclick="addRuns(6)">6</button>
+    </div>
+    <div class="extra-buttons">
+      <button class="extra" onclick="addExtra('wd')">Wide</button>
+      <button class="extra" onclick="addExtra('nb')">No Ball</button>
+      <button class="extra" onclick="addExtra('b')">Bye</button>
+      <button class="extra" onclick="addExtra('lb')">Leg Bye</button>
+      <button class="out-btn" onclick="addWicket()">Wicket</button>
+    </div>
+    <div class="extra-buttons">
+      <button onclick="undo()">↩ Undo</button>
+      <button onclick="redo()">↪ Redo</button>
+      <button onclick="resetMatch()">🔄 Reset Innings</button>
+      <button onclick="penalty()">⚠️ +5 Penalty</button>
+      <button onclick="retire()">🤕 Retired Hurt</button>
+      <button onclick="declare()">🏁 Declare</button>
+      <button onclick="toggleBoard()">📺 Display</button>
+      <button onclick="reduceOvers()">🌧️ Rain / DLS</button>
+    </div>
+    <div class="extra-buttons">
+      <label class="chk"><input type="checkbox" id="wheelChk" onchange="G.wheel=this.checked;save()"> Track shot direction (wagon wheel)</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 This Innings — Balls</h2>
+    <div id="ballHistory"></div>
+  </div>
+
+  <div class="card"><h2>📈 Over by Over</h2><div id="chart"></div></div>
+
+  <div class="card"><h2>🗒 Commentary</h2><div id="commLog"></div></div>
+
+  <div class="card"><h2>🎯 Wagon Wheel</h2><div id="wheel"></div></div>
+
+  <div class="card">
+    <h2>🏏 Batting</h2>
+    <div class="table-container"><table>
+      <thead><tr><th>Batsman</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead>
+      <tbody id="battingTable"></tbody>
+    </table></div>
+    <p id="extrasLine" class="muted"></p>
+    <p id="fowLine" class="muted"></p>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Bowling</h2>
+    <div class="table-container"><table>
+      <thead><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Eco</th></tr></thead>
+      <tbody id="bowlingTable"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="resultScreen" class="screen hidden">
+  <h1>🏆 Match Result</h1>
+  <div class="card result-card center">
+    <h2 id="winner"></h2>
+    <p id="resultDetails"></p>
+    <p>⭐ Man of the Match: <select id="momSelect"></select></p>
+    <button class="secondary-btn" onclick="shareResult()">📲 Share on WhatsApp</button>
+    <button class="secondary-btn" onclick="window.print()">🖨 Save as PDF / Print</button>
+    <button class="secondary-btn" onclick="downloadImage()">🖼 Download Scorecard Image</button>
+    <div id="resultCards"></div>
+    <button class="main-btn" onclick="newMatch()">🏏 New Match</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="aboutScreen" class="screen hidden">
+  <h1>ℹ️ About</h1>
+  <div class="card">
+    <p>Cricket Score Tracker is a B.Tech mini project for recording cricket match scores.</p><br>
+    <p>🏏 Wide / No Ball / Bye / Leg Bye with runs<br>
+       🔥 Free Hit &nbsp;•&nbsp; 🎯 Wicket types<br>
+       📊 Batting + Bowling scorecard, SR, Economy<br>
+       📈 Required Run Rate, Partnership, Fall of Wickets<br>
+       💾 Auto-save &amp; Resume<br>
+       🔊 Voice Commentary &amp; Sounds</p><br>
+    <button class="back-btn" onclick="goHome()">← Back to Home</button>
+  </div>
+</div>
+
+<div id="historyScreen" class="screen hidden">
+  <h1>📜 Match History</h1>
+  <div class="card"><div id="historyList"></div>
+    <button class="secondary-btn" onclick="clearHistory()">🗑 Clear History</button>
+    <button class="back-btn" onclick="goHome()">← Back</button></div>
+</div>
+
+<div id="board" class="board hidden" onclick="toggleBoard()"><div id="boardTxt"></div></div>
+
+<!-- POPUP + MODAL -->
+<div id="fx"></div>
+<div id="scorePopup"></div>
+<div id="modal" class="modal hidden">
+  <div class="card center">
+    <h2 id="mTitle"></h2>
+    <div id="mBtns"></div>
+  </div>
+</div>
 
 <script src="script.js"></script>
-
 </body>
 </html>
